@@ -15,22 +15,21 @@ headers {
 }
 
 body:json {
-  "httpRequest": {
-    "method": "GET",
-    "path": "/rate",
-    "queryStringParameters": {
-      "from": ["USD"],
-      "to": ["KES"]
-    }
-  },
-  "httpResponse": {
-    "statusCode": 200,
-    "headers": {
-      "Content-Type": ["application/json"]
+  {
+    "httpRequest": {
+      "method": "GET",
+      "path": "/rate",
+      "queryStringParameters": {
+        "from": ["USD"],
+        "to": ["KES"]
+      }
     },
-    "body": {
-      "rate": 129.4567,
-      "asOf": "2026-08-18T10:00:00Z"
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": "{\"rate\":129.4567,\"asOf\":\"2026-08-18T10:00:00Z\"}"
     }
   }
 }

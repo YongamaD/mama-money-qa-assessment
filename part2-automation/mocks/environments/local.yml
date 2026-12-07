@@ -1,4 +1,0 @@
-name: local
-variables:
-  - name: mockServerUrl
-    value: http://localhost:1080

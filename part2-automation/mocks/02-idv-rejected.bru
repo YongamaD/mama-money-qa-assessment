@@ -15,25 +15,24 @@ headers {
 }
 
 body:json {
-  "httpRequest": {
-    "method": "POST",
-    "path": "/verify",
-    "body": {
-      "type": "JSON",
-      "json": {
-        "country": "NG"
-      },
-      "matchType": "ONLY_MATCHING_FIELDS"
-    }
-  },
-  "httpResponse": {
-    "statusCode": 200,
-    "headers": {
-      "Content-Type": ["application/json"]
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/verify",
+      "body": {
+        "type": "JSON",
+        "json": {
+          "country": "NG"
+        },
+        "matchType": "ONLY_MATCHING_FIELDS"
+      }
     },
-    "body": {
-      "result": "rejected",
-      "reason": "document_mismatch"
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": "{\"result\":\"rejected\",\"reason\":\"document_mismatch\"}"
     }
   }
 }

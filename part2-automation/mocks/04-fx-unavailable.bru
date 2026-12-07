@@ -15,21 +15,21 @@ headers {
 }
 
 body:json {
-  "httpRequest": {
-    "method": "GET",
-    "path": "/rate",
-    "queryStringParameters": {
-      "from": ["USD"],
-      "to": ["NGN"]
-    }
-  },
-  "httpResponse": {
-    "statusCode": 503,
-    "headers": {
-      "Content-Type": ["application/json"]
+  {
+    "httpRequest": {
+      "method": "GET",
+      "path": "/rate",
+      "queryStringParameters": {
+        "from": ["USD"],
+        "to": ["NGN"]
+      }
     },
-    "body": {
-      "error": "provider_unavailable"
+    "httpResponse": {
+      "statusCode": 503,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": "{\"error\":\"provider_unavailable\"}"
     }
   }
 }

@@ -15,10 +15,12 @@ headers {
 }
 
 body:json {
-  "customerId": "{{rejectedCustomerId}}",
-  "amount": 50,
-  "sendCurrency": "USD",
-  "receiveCurrency": "KES"
+  {
+    "customerId": "{{rejectedCustomerId}}",
+    "amount": 50,
+    "sendCurrency": "USD",
+    "receiveCurrency": "KES"
+  }
 }
 
 tests {

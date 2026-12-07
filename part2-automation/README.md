@@ -1,5 +1,11 @@
 # Part 2 — API Automation
 
+## Prerequisites
+
+- Docker with the Compose plugin
+- Node.js and Bruno CLI (`npm install -g @usebruno/cli`)
+- SQLite CLI (`sqlite3`) for the data-layer check
+
 ## What is covered
 
 - MockServer returns an IDV success for `country=KE` and a business rejection for `country=NG`.
@@ -14,7 +20,7 @@ The cases use request-specific matching: IDV expectations match a country field 
 From the supplied `mm-sandbox` directory:
 
 ```sh
-docker-compose up -d
+docker compose up -d
 ```
 
 The supplied Compose file starts the API at `http://localhost:4000` and MockServer at `http://localhost:1080`. The sandbox container calls MockServer through the Compose service name `mockserver`, so no host-container `localhost` adjustment is needed.
@@ -29,10 +35,19 @@ Expected response: `{"ok":true}`.
 
 ## Run the Bruno collections
 
-1. Open `mocks/` as a Bruno collection and select its `local` environment.
-2. Run the requests in order. `00 Reset MockServer` clears old state; the following four requests register the provider expectations.
-3. Open `bruno-collection/` as a separate collection and select its `local` environment.
-4. Run the requests in order. The settlement request polls for up to 15 seconds; the supplied sandbox settles after 8 seconds by default.
+From the assessment repository root, run the collections from their own roots:
+
+```sh
+cd part2-automation/mocks
+bru run --env local
+
+cd ../bruno-collection
+bru run --env local
+```
+
+Run the mock setup first. `00-reset-mockserver` clears old state; the following four requests register the provider expectations. Then run the E2E collection. Its settlement request polls for up to 15 seconds; the supplied sandbox settles after 8 seconds by default.
+
+The IDV business-rejection response was selected to test that the service persists a rejected KYC decision and blocks transfer creation. The FX `503` was selected to test how the service maps an upstream outage to an API error and avoids creating a transfer.
 
 Do not run the E2E collection before registering the expectations. A missing MockServer expectation returns 404 to the sandbox's provider call, which the API reports as a 502.
 

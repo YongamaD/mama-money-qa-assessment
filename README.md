@@ -10,4 +10,4 @@ This repository contains the three parts of the assessment.
 
 ## Run the assessment
 
-Start the supplied sandbox with `docker-compose up -d` from its directory. Then follow the exact mock setup, E2E, and SQL verification steps in [`part2-automation/README.md`](part2-automation/README.md). Run the mock setup collection before the E2E collection.
+Start the supplied sandbox from the `mm-sandbox` directory with `docker compose up -d`. Then follow [`part2-automation/README.md`](part2-automation/README.md) to run the mock setup first, the E2E collection second, and the SQL verification last.

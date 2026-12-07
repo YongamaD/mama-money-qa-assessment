@@ -15,24 +15,24 @@ headers {
 }
 
 body:json {
-  "httpRequest": {
-    "method": "POST",
-    "path": "/verify",
-    "body": {
-      "type": "JSON",
-      "json": {
-        "country": "KE"
-      },
-      "matchType": "ONLY_MATCHING_FIELDS"
-    }
-  },
-  "httpResponse": {
-    "statusCode": 200,
-    "headers": {
-      "Content-Type": ["application/json"]
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/verify",
+      "body": {
+        "type": "JSON",
+        "json": {
+          "country": "KE"
+        },
+        "matchType": "ONLY_MATCHING_FIELDS"
+      }
     },
-    "body": {
-      "result": "verified"
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": "{\"result\":\"verified\"}"
     }
   }
 }
