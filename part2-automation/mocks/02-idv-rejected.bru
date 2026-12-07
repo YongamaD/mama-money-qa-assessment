@@ -1,0 +1,45 @@
+meta {
+  name: 02 Register IDV rejected response
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{mockServerUrl}}/mockserver/expectation
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  "httpRequest": {
+    "method": "POST",
+    "path": "/verify",
+    "body": {
+      "type": "JSON",
+      "json": {
+        "country": "NG"
+      },
+      "matchType": "ONLY_MATCHING_FIELDS"
+    }
+  },
+  "httpResponse": {
+    "statusCode": 200,
+    "headers": {
+      "Content-Type": ["application/json"]
+    },
+    "body": {
+      "result": "rejected",
+      "reason": "document_mismatch"
+    }
+  }
+}
+
+tests {
+  test("IDV rejection expectation is registered", function() {
+    expect(res.getStatus()).to.be.within(200, 299);
+  });
+}

@@ -1,0 +1,31 @@
+meta {
+  name: 09 Block transfer for rejected customer
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/transfers
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  "customerId": "{{rejectedCustomerId}}",
+  "amount": 50,
+  "sendCurrency": "USD",
+  "receiveCurrency": "KES"
+}
+
+tests {
+  test("rejected customer cannot create a transfer", function() {
+    const body = res.getBody();
+    expect(res.getStatus()).to.equal(409);
+    expect(body.error).to.equal("customer is not verified");
+    expect(body.kycStatus).to.equal("rejected");
+  });
+}

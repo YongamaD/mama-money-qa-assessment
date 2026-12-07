@@ -1,0 +1,21 @@
+meta {
+  name: 02 Verify customer
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/customers/{{verifiedCustomerId}}/verify
+  body: none
+  auth: none
+}
+
+tests {
+  test("IDV success updates the customer to verified", function() {
+    const body = res.getBody();
+    expect(res.getStatus()).to.equal(200);
+    expect(body.id).to.equal(bru.getVar("verifiedCustomerId"));
+    expect(body.kycStatus).to.equal("verified");
+    expect(body.kycReason).to.equal(null);
+  });
+}

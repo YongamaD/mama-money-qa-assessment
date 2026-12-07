@@ -1,0 +1,42 @@
+meta {
+  name: 03 Register FX success response
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{mockServerUrl}}/mockserver/expectation
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  "httpRequest": {
+    "method": "GET",
+    "path": "/rate",
+    "queryStringParameters": {
+      "from": ["USD"],
+      "to": ["KES"]
+    }
+  },
+  "httpResponse": {
+    "statusCode": 200,
+    "headers": {
+      "Content-Type": ["application/json"]
+    },
+    "body": {
+      "rate": 129.4567,
+      "asOf": "2026-08-18T10:00:00Z"
+    }
+  }
+}
+
+tests {
+  test("FX success expectation is registered", function() {
+    expect(res.getStatus()).to.be.within(200, 299);
+  });
+}

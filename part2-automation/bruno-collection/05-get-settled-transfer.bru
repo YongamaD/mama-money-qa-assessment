@@ -1,0 +1,58 @@
+meta {
+  name: 05 Poll until transfer settles
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/transfers/{{transferId}}
+  body: none
+  auth: none
+}
+
+script:pre-request {
+  const baseUrl = bru.getEnvVar("baseUrl");
+  const transferId = bru.getVar("transferId");
+  const deadline = Date.now() + Number(bru.getEnvVar("settlementTimeoutMs"));
+  let settled = false;
+
+  while (Date.now() < deadline) {
+    const result = await bru.sendRequest({
+      method: "GET",
+      url: `${baseUrl}/transfers/${transferId}`,
+      timeout: 5000
+    });
+
+    if (result.status !== 200) {
+      throw new Error(`Settlement poll returned HTTP ${result.status}`);
+    }
+
+    if (result.data.status !== "pending_settlement") {
+      bru.setVar("settlementResolved", true);
+      settled = true;
+      break;
+    }
+
+    await bru.sleep(1000);
+  }
+
+  if (!settled) {
+    throw new Error("Transfer did not settle before the configured timeout");
+  }
+}
+
+settings {
+  timeout: 20000
+}
+
+tests {
+  test("transfer reaches completed state and returns the persisted rate", function() {
+    const body = res.getBody();
+    expect(bru.getVar("settlementResolved")).to.equal(true);
+    expect(res.getStatus()).to.equal(200);
+    expect(body.id).to.equal(bru.getVar("transferId"));
+    expect(body.status).to.equal("completed");
+    expect(body.lockedRate).to.equal(129.46);
+    expect(body.fee).to.equal(2);
+  });
+}

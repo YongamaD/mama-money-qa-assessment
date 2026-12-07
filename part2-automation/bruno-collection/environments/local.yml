@@ -1,0 +1,6 @@
+name: local
+variables:
+  - name: baseUrl
+    value: http://localhost:4000
+  - name: settlementTimeoutMs
+    value: 15000

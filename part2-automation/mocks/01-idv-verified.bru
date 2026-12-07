@@ -1,0 +1,44 @@
+meta {
+  name: 01 Register IDV verified response
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{mockServerUrl}}/mockserver/expectation
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  "httpRequest": {
+    "method": "POST",
+    "path": "/verify",
+    "body": {
+      "type": "JSON",
+      "json": {
+        "country": "KE"
+      },
+      "matchType": "ONLY_MATCHING_FIELDS"
+    }
+  },
+  "httpResponse": {
+    "statusCode": 200,
+    "headers": {
+      "Content-Type": ["application/json"]
+    },
+    "body": {
+      "result": "verified"
+    }
+  }
+}
+
+tests {
+  test("IDV success expectation is registered", function() {
+    expect(res.getStatus()).to.be.within(200, 299);
+  });
+}

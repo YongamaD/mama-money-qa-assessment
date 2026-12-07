@@ -1,0 +1,32 @@
+meta {
+  name: 06 FX provider 503 is surfaced as gateway error
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/transfers
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  "customerId": "{{verifiedCustomerId}}",
+  "amount": 75,
+  "sendCurrency": "USD",
+  "receiveCurrency": "NGN"
+}
+
+tests {
+  test("FX provider 503 returns 502 and does not create a transfer", function() {
+    const body = res.getBody();
+    expect(res.getStatus()).to.equal(502);
+    expect(body.error).to.equal("fx rate provider returned an error");
+    expect(body.status).to.equal(503);
+    expect(body.id).to.equal(undefined);
+  });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: 08 Verify rejection-path customer
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/customers/{{rejectedCustomerId}}/verify
+  body: none
+  auth: none
+}
+
+tests {
+  test("IDV business rejection is persisted with its reason", function() {
+    const body = res.getBody();
+    expect(res.getStatus()).to.equal(200);
+    expect(body.id).to.equal(bru.getVar("rejectedCustomerId"));
+    expect(body.kycStatus).to.equal("rejected");
+    expect(body.kycReason).to.equal("document_mismatch");
+  });
+}

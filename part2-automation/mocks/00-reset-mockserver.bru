@@ -1,0 +1,17 @@
+meta {
+  name: 00 Reset MockServer
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{mockServerUrl}}/mockserver/reset
+  body: none
+  auth: none
+}
+
+tests {
+  test("MockServer reset succeeds", function() {
+    expect(res.getStatus()).to.be.within(200, 299);
+  });
+}

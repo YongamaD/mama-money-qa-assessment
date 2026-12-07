@@ -1,0 +1,8 @@
+.DS_Store
+*.sqlite
+*.sqlite3
+*.db
+node_modules/
+.env
+.env.*
+!.env.example
